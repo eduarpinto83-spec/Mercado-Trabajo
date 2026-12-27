@@ -1,0 +1,46 @@
+from flask import Flask, render_template, request, redirect, url_for
+import sqlite3
+
+app = Flask(__name__)
+
+def init_db():
+    conn = sqlite3.connect('productos.db')
+    c = conn.cursor()
+    c.execute('''
+        CREATE TABLE IF NOT EXISTS productos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT,
+            precio TEXT,
+            descripcion TEXT
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+@app.route('/')
+def inicio():
+    conn = sqlite3.connect('productos.db')
+    c = conn.cursor()
+    c.execute("SELECT * FROM productos")
+    productos = c.fetchall()
+    conn.close()
+    return render_template('index.html', productos=productos)
+
+@app.route('/agregar', methods=['POST'])
+def agregar():
+    nombre = request.form['nombre']
+    precio = request.form['precio']
+    descripcion = request.form['descripcion']
+
+    conn = sqlite3.connect('productos.db')
+    c = conn.cursor()
+    c.execute("INSERT INTO productos (nombre, precio, descripcion) VALUES (?, ?, ?)",
+              (nombre, precio, descripcion))
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('inicio'))
+
+if __name__ == '__main__':
+    init_db()
+    app.run(host='0.0.0.0', port=5000, debug=False)
