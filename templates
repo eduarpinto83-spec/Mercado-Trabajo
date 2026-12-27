@@ -1,0 +1,42 @@
+templates/index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado y Trabajo</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+        h1 { color: #2e7d32; }
+        .caja { background: white; padding: 15px; margin: 15px 0; border-radius: 8px; }
+        input, textarea { width: 100%; padding: 10px; margin: 8px 0; }
+        button { background: #2e7d32; color: white; padding: 12px; border: none; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>🌾 Mercado y Trabajo</h1>
+
+    <div class="caja">
+        <h2>Publicar producto</h2>
+        <form action="/agregar" method="POST">
+            <input type="text" name="nombre" placeholder="Nombre del producto" required>
+            <input type="text" name="precio" placeholder="Precio" required>
+            <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
+            <button type="submit">Agregar</button>
+        </form>
+    </div>
+
+    <div class="caja">
+        <h2>Productos publicados</h2>
+        {% for producto in productos %}
+            <div class="caja">
+                <h3>{{ producto[1] }}</h3>
+                <p><strong>Precio:</strong> {{ producto[2] }}</p>
+                <p>{{ producto[3] }}</p>
+            </div>
+        {% else %}
+            <p>Todavía no hay productos.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
