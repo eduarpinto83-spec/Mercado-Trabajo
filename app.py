@@ -3,7 +3,7 @@ import sqlite3
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE_DIR = os.path.join(BASE_DIR, 'plantillas')
+TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
 DB_PATH = os.path.join(BASE_DIR, 'productos.db')
 
 app = Flask(__name__, template_folder=TEMPLATE_DIR)
@@ -26,11 +26,21 @@ init_db()
 
 @app.route('/')
 def inicio():
+    print("===== DEBUG =====")
+    print("BASE_DIR:", BASE_DIR)
+    print("TEMPLATE_DIR:", TEMPLATE_DIR)
+    print("Existe:", os.path.exists(TEMPLATE_DIR))
+    print("BASE:", os.listdir(BASE_DIR))
+    if os.path.exists(TEMPLATE_DIR):
+        print("TEMPLATES:", os.listdir(TEMPLATE_DIR))
+    print("=================")
+
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("SELECT * FROM productos")
     productos = c.fetchall()
     conn.close()
+
     return render_template('index.html', productos=productos)
 
 @app.route('/agregar', methods=['POST'])
