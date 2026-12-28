@@ -1,10 +1,14 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+import os
 
 app = Flask(__name__)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, 'productos.db')
+
 def init_db():
-    conn = sqlite3.connect('productos.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute('''
         CREATE TABLE IF NOT EXISTS productos (
@@ -17,9 +21,11 @@ def init_db():
     conn.commit()
     conn.close()
 
+init_db()
+
 @app.route('/')
 def inicio():
-    conn = sqlite3.connect('productos.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("SELECT * FROM productos")
     productos = c.fetchall()
@@ -32,7 +38,7 @@ def agregar():
     precio = request.form['precio']
     descripcion = request.form['descripcion']
 
-    conn = sqlite3.connect('productos.db')
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("INSERT INTO productos (nombre, precio, descripcion) VALUES (?, ?, ?)",
               (nombre, precio, descripcion))
@@ -42,5 +48,4 @@ def agregar():
     return redirect(url_for('inicio'))
 
 if __name__ == '__main__':
-    init_db()
     app.run(host='0.0.0.0', port=5000, debug=False)
