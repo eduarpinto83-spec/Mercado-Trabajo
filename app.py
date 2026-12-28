@@ -2,10 +2,11 @@ from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 import os
 
-app = Flask(__name__, template_folder='templates')
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
 DB_PATH = os.path.join(BASE_DIR, 'productos.db')
+
+app = Flask(__name__, template_folder=TEMPLATE_DIR)
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
