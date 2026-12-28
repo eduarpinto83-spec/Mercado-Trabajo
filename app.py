@@ -3,7 +3,7 @@ import sqlite3
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
+TEMPLATE_DIR = os.path.join(BASE_DIR, 'plantillas')
 DB_PATH = os.path.join(BASE_DIR, 'productos.db')
 
 app = Flask(__name__, template_folder=TEMPLATE_DIR)
