@@ -63,7 +63,7 @@
 
         <h2>🛒 Publicar Producto</h2>
         <form action="/agregar_producto" method="POST">
-            <input type="text" name="nombre" placeholder="Nombre" required>
+            <input type="text" name="nombre" placeholder="Nombre del producto" required>
             <input type="text" name="precio" placeholder="Precio" required>
             <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
             <input type="text" name="telefono" placeholder="📞 Teléfono" required>
@@ -72,9 +72,11 @@
     </div>
 
     <div class="caja">
-        <h2>💼 Publicar Trabajo</h2>
+        <h2>💼 Ofrecer Trabajo</h2>
         <form action="/agregar_trabajo" method="POST">
-            <input type="text" name="titulo" placeholder="Título del trabajo" required>
+            <input type="text" name="nombre_persona" placeholder="👤 Tu nombre" required>
+
+            <textarea name="ofrecido" placeholder="🛠️ ¿Qué sabés hacer? / Lo que ofrecés" rows="3" required></textarea>
 
             <select name="categoria" required>
                 <option value="">Elegí categoría</option>
@@ -85,8 +87,7 @@
                 <option value="Otros">📌 Otros</option>
             </select>
 
-            <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
-            <input type="text" name="contacto" placeholder="📞 Contacto / Teléfono" required>
+            <input type="text" name="telefono" placeholder="📞 Teléfono" required>
             <button type="submit">Agregar Trabajo</button>
         </form>
     </div>
@@ -107,14 +108,14 @@
     </div>
 
     <div class="caja">
-        <h2>💼 Trabajos publicados</h2>
+        <h2>💼 Trabajos ofrecidos</h2>
 
         {% for trabajo in trabajos %}
             <div class="trabajo">
-                <strong>{{ trabajo[1] }}</strong>
-                <p class="categoria">Categoría: {{ trabajo[2] }}</p>
-                <p>{{ trabajo[3] }}</p>
-                <p>📞 Contacto: {{ trabajo[4] }}</p>
+                <strong>👤 {{ trabajo[1] }}</strong>
+                <p>{{ trabajo[2] }}</p>
+                <p class="categoria">Categoría: {{ trabajo[3] }}</p>
+                <p>📞 Teléfono: {{ trabajo[4] }}</p>
             </div>
         {% else %}
             <p>Todavía no hay trabajos.</p>
