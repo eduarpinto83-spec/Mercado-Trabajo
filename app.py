@@ -7,17 +7,16 @@ def init_db():
     conn = sqlite3.connect('mercado.db')
     c = conn.cursor()
 
-    # Tabla productos
     c.execute('''
         CREATE TABLE IF NOT EXISTS productos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nombre TEXT,
             precio TEXT,
-            descripcion TEXT
+            descripcion TEXT,
+            telefono TEXT
         )
     ''')
 
-    # Tabla trabajos
     c.execute('''
         CREATE TABLE IF NOT EXISTS trabajos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -53,11 +52,12 @@ def agregar_producto():
     nombre = request.form['nombre']
     precio = request.form['precio']
     descripcion = request.form['descripcion']
+    telefono = request.form['telefono']
 
     conn = sqlite3.connect('mercado.db')
     c = conn.cursor()
-    c.execute("INSERT INTO productos (nombre, precio, descripcion) VALUES (?, ?, ?)",
-              (nombre, precio, descripcion))
+    c.execute("INSERT INTO productos (nombre, precio, descripcion, telefono) VALUES (?, ?, ?, ?)",
+              (nombre, precio, descripcion, telefono))
     conn.commit()
     conn.close()
 
