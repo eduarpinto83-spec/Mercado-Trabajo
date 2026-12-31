@@ -66,6 +66,7 @@
             <input type="text" name="nombre" placeholder="Nombre" required>
             <input type="text" name="precio" placeholder="Precio" required>
             <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
+            <input type="text" name="telefono" placeholder="📞 Teléfono" required>
             <button type="submit">Agregar Producto</button>
         </form>
     </div>
@@ -85,7 +86,7 @@
             </select>
 
             <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
-            <input type="text" name="contacto" placeholder="Contacto" required>
+            <input type="text" name="contacto" placeholder="📞 Contacto / Teléfono" required>
             <button type="submit">Agregar Trabajo</button>
         </form>
     </div>
@@ -98,6 +99,7 @@
                 <strong>{{ producto[1] }}</strong>
                 <p>Precio: {{ producto[2] }}</p>
                 <p>{{ producto[3] }}</p>
+                <p>📞 Teléfono: {{ producto[4] }}</p>
             </div>
         {% else %}
             <p>Todavía no hay productos.</p>
@@ -112,7 +114,7 @@
                 <strong>{{ trabajo[1] }}</strong>
                 <p class="categoria">Categoría: {{ trabajo[2] }}</p>
                 <p>{{ trabajo[3] }}</p>
-                <p>Contacto: {{ trabajo[4] }}</p>
+                <p>📞 Contacto: {{ trabajo[4] }}</p>
             </div>
         {% else %}
             <p>Todavía no hay trabajos.</p>
