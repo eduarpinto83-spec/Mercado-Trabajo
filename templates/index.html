@@ -55,6 +55,12 @@
             font-weight: bold;
             color: #1565c0;
         }
+        .busco {
+            border-left: 5px solid #ff9800;
+        }
+        .ofrezco {
+            border-left: 5px solid #2e7d32;
+        }
     </style>
 </head>
 <body>
@@ -72,11 +78,11 @@
     </div>
 
     <div class="caja">
-        <h2>💼 Ofrecer Trabajo</h2>
+        <h2>🔎 Busco Trabajo</h2>
         <form action="/agregar_trabajo" method="POST">
-            <input type="text" name="nombre_persona" placeholder="👤 Tu nombre" required>
-
-            <textarea name="ofrecido" placeholder="🛠️ ¿Qué sabés hacer? / Lo que ofrecés" rows="3" required></textarea>
+            <input type="hidden" name="tipo" value="Busco Trabajo">
+            <input type="text" name="nombre" placeholder="👤 Tu nombre" required>
+            <textarea name="detalle" placeholder="🛠️ ¿Qué sabés hacer?" rows="3" required></textarea>
 
             <select name="categoria" required>
                 <option value="">Elegí categoría</option>
@@ -88,7 +94,28 @@
             </select>
 
             <input type="text" name="telefono" placeholder="📞 Teléfono" required>
-            <button type="submit">Agregar Trabajo</button>
+            <button type="submit">Publicar que busco</button>
+        </form>
+    </div>
+
+    <div class="caja">
+        <h2>🏗️ Ofrezco Trabajo</h2>
+        <form action="/agregar_trabajo" method="POST">
+            <input type="hidden" name="tipo" value="Ofrezco Trabajo">
+            <input type="text" name="nombre" placeholder="👤 Tu nombre" required>
+            <textarea name="detalle" placeholder="📝 Descripción del trabajo" rows="3" required></textarea>
+
+            <select name="categoria" required>
+                <option value="">Elegí categoría</option>
+                <option value="Rural">🚜 Rural</option>
+                <option value="Construcción">🧱 Construcción</option>
+                <option value="Electricista">⚡ Electricista</option>
+                <option value="Plomero">🔧 Plomero</option>
+                <option value="Otros">📌 Otros</option>
+            </select>
+
+            <input type="text" name="telefono" placeholder="📞 Teléfono" required>
+            <button type="submit">Publicar trabajo</button>
         </form>
     </div>
 
@@ -108,17 +135,18 @@
     </div>
 
     <div class="caja">
-        <h2>💼 Trabajos ofrecidos</h2>
+        <h2>💼 Trabajos</h2>
 
         {% for trabajo in trabajos %}
-            <div class="trabajo">
-                <strong>👤 {{ trabajo[1] }}</strong>
-                <p>{{ trabajo[2] }}</p>
-                <p class="categoria">Categoría: {{ trabajo[3] }}</p>
-                <p>📞 Teléfono: {{ trabajo[4] }}</p>
+            <div class="trabajo {{ 'busco' if trabajo[1] == 'Busco Trabajo' else 'ofrezco' }}">
+                <strong>{{ trabajo[1] }}</strong>
+                <p>👤 {{ trabajo[2] }}</p>
+                <p>{{ trabajo[3] }}</p>
+                <p class="categoria">Categoría: {{ trabajo[4] }}</p>
+                <p>📞 Teléfono: {{ trabajo[5] }}</p>
             </div>
         {% else %}
-            <p>Todavía no hay trabajos.</p>
+            <p>Todavía no hay publicaciones.</p>
         {% endfor %}
     </div>
 </body>
