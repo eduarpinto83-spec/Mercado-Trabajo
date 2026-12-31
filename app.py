@@ -20,8 +20,9 @@ def init_db():
     c.execute('''
         CREATE TABLE IF NOT EXISTS trabajos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nombre_persona TEXT,
-            ofrecido TEXT,
+            tipo TEXT,
+            nombre TEXT,
+            detalle TEXT,
             categoria TEXT,
             telefono TEXT
         )
@@ -65,15 +66,16 @@ def agregar_producto():
 
 @app.route('/agregar_trabajo', methods=['POST'])
 def agregar_trabajo():
-    nombre_persona = request.form['nombre_persona']
-    ofrecido = request.form['ofrecido']
+    tipo = request.form['tipo']
+    nombre = request.form['nombre']
+    detalle = request.form['detalle']
     categoria = request.form['categoria']
     telefono = request.form['telefono']
 
     conn = sqlite3.connect('mercado.db')
     c = conn.cursor()
-    c.execute("INSERT INTO trabajos (nombre_persona, ofrecido, categoria, telefono) VALUES (?, ?, ?, ?)",
-              (nombre_persona, ofrecido, categoria, telefono))
+    c.execute("INSERT INTO trabajos (tipo, nombre, detalle, categoria, telefono) VALUES (?, ?, ?, ?, ?)",
+              (tipo, nombre, detalle, categoria, telefono))
     conn.commit()
     conn.close()
 
