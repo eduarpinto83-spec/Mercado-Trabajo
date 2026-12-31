@@ -14,6 +14,9 @@
             color: #2e7d32;
             text-align: center;
         }
+        h2 {
+            color: #1565c0;
+        }
         .caja {
             background: white;
             padding: 20px;
@@ -22,7 +25,7 @@
             margin: 20px auto;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-        input, textarea {
+        input, textarea, select {
             width: 100%;
             padding: 10px;
             margin: 8px 0;
@@ -39,11 +42,18 @@
             width: 100%;
             font-size: 16px;
         }
-        .producto {
+        .producto, .trabajo {
             background: #e8f5e9;
             padding: 15px;
             margin: 10px 0;
             border-radius: 8px;
+        }
+        .trabajo {
+            background: #e3f2fd;
+        }
+        .categoria {
+            font-weight: bold;
+            color: #1565c0;
         }
     </style>
 </head>
@@ -51,16 +61,37 @@
     <div class="caja">
         <h1>🌾 Mercado y Trabajo</h1>
 
-        <form action="/agregar" method="POST">
+        <h2>🛒 Publicar Producto</h2>
+        <form action="/agregar_producto" method="POST">
             <input type="text" name="nombre" placeholder="Nombre" required>
             <input type="text" name="precio" placeholder="Precio" required>
             <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
-            <button type="submit">Agregar</button>
+            <button type="submit">Agregar Producto</button>
         </form>
     </div>
 
     <div class="caja">
-        <h2>Productos publicados</h2>
+        <h2>💼 Publicar Trabajo</h2>
+        <form action="/agregar_trabajo" method="POST">
+            <input type="text" name="titulo" placeholder="Título del trabajo" required>
+
+            <select name="categoria" required>
+                <option value="">Elegí categoría</option>
+                <option value="Rural">🚜 Rural</option>
+                <option value="Construcción">🧱 Construcción</option>
+                <option value="Electricista">⚡ Electricista</option>
+                <option value="Plomero">🔧 Plomero</option>
+                <option value="Otros">📌 Otros</option>
+            </select>
+
+            <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
+            <input type="text" name="contacto" placeholder="Contacto" required>
+            <button type="submit">Agregar Trabajo</button>
+        </form>
+    </div>
+
+    <div class="caja">
+        <h2>🛒 Productos publicados</h2>
 
         {% for producto in productos %}
             <div class="producto">
@@ -72,6 +103,20 @@
             <p>Todavía no hay productos.</p>
         {% endfor %}
     </div>
+
+    <div class="caja">
+        <h2>💼 Trabajos publicados</h2>
+
+        {% for trabajo in trabajos %}
+            <div class="trabajo">
+                <strong>{{ trabajo[1] }}</strong>
+                <p class="categoria">Categoría: {{ trabajo[2] }}</p>
+                <p>{{ trabajo[3] }}</p>
+                <p>Contacto: {{ trabajo[4] }}</p>
+            </div>
+        {% else %}
+            <p>Todavía no hay trabajos.</p>
+        {% endfor %}
+    </div>
 </body>
 </html>
-
