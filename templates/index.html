@@ -5,149 +5,125 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mercado y Trabajo</title>
     <style>
-        body {
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
-            padding: 20px;
-            background-color: #f4f4f4;
+        }
+        body {
+            background: #121212;
+            color: #fff;
+            padding: 15px;
         }
         h1 {
-            color: #2e7d32;
             text-align: center;
+            color: #ff9800;
+            margin: 20px 0;
         }
         h2 {
-            color: #1565c0;
+            color: #ffb74d;
+            margin: 25px 0 15px;
         }
-        .caja {
-            background: white;
-            padding: 20px;
+        .card {
+            background: #1e1e1e;
+            padding: 15px;
             border-radius: 10px;
-            max-width: 500px;
-            margin: 20px auto;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
         }
-        input, textarea, select {
+        input, textarea {
             width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-        button {
-            background-color: #2e7d32;
-            color: white;
             padding: 12px;
+            margin: 8px 0;
             border: none;
-            border-radius: 5px;
-            width: 100%;
+            border-radius: 8px;
             font-size: 16px;
         }
-        .producto, .trabajo {
-            background: #e8f5e9;
-            padding: 15px;
-            margin: 10px 0;
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff9800;
+            color: #000;
+            border: none;
             border-radius: 8px;
-        }
-        .trabajo {
-            background: #e3f2fd;
-        }
-        .categoria {
+            font-size: 16px;
             font-weight: bold;
-            color: #1565c0;
+            cursor: pointer;
         }
-        .busco {
-            border-left: 5px solid #ff9800;
+        .mensaje {
+            background: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
         }
-        .ofrezco {
-            border-left: 5px solid #2e7d32;
+        .item {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+        .item h3 {
+            color: #ffcc80;
+            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
-    <div class="caja">
-        <h1>🌾 Mercado y Trabajo</h1>
 
-        <h2>🛒 Publicar Producto</h2>
+    <h1>🌾 Mercado y Trabajo</h1>
+
+    {% if mensaje %}
+        <div class="mensaje">{{ mensaje }}</div>
+    {% endif %}
+
+    <h2>🛒 Publicar Producto</h2>
+    <div class="card">
         <form action="/agregar_producto" method="POST">
             <input type="text" name="nombre" placeholder="Nombre del producto" required>
             <input type="text" name="precio" placeholder="Precio" required>
             <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
-            <input type="text" name="telefono" placeholder="📞 Teléfono" required>
-            <button type="submit">Agregar Producto</button>
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+            <button type="submit">Enviar Producto</button>
         </form>
     </div>
 
-    <div class="caja">
-        <h2>🔎 Busco Trabajo</h2>
-        <form action="/agregar_trabajo" method="POST">
-            <input type="hidden" name="tipo" value="Busco Trabajo">
-            <input type="text" name="nombre" placeholder="👤 Tu nombre" required>
-            <textarea name="detalle" placeholder="🛠️ ¿Qué sabés hacer?" rows="3" required></textarea>
-
-            <select name="categoria" required>
-                <option value="">Elegí categoría</option>
-                <option value="Rural">🚜 Rural</option>
-                <option value="Construcción">🧱 Construcción</option>
-                <option value="Electricista">⚡ Electricista</option>
-                <option value="Plomero">🔧 Plomero</option>
-                <option value="Otros">📌 Otros</option>
-            </select>
-
-            <input type="text" name="telefono" placeholder="📞 Teléfono" required>
-            <button type="submit">Publicar que busco</button>
+    <h2>💼 Ofertas de Trabajo</h2>
+    <div class="card">
+        <form action="/agregar_oferta" method="POST">
+            <input type="text" name="titulo" placeholder="Título del trabajo" required>
+            <textarea name="descripcion" placeholder="Descripción" rows="3" required></textarea>
+            <input type="text" name="zona" placeholder="Zona" required>
+            <input type="text" name="pago" placeholder="Pago" required>
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+            <button type="submit">Enviar Oferta</button>
         </form>
     </div>
 
-    <div class="caja">
-        <h2>🏗️ Ofrezco Trabajo</h2>
-        <form action="/agregar_trabajo" method="POST">
-            <input type="hidden" name="tipo" value="Ofrezco Trabajo">
-            <input type="text" name="nombre" placeholder="👤 Tu nombre" required>
-            <textarea name="detalle" placeholder="📝 Descripción del trabajo" rows="3" required></textarea>
+    <h2>✅ Productos Publicados</h2>
+    {% for p in productos %}
+        <div class="item">
+            <h3>{{ p[1] }}</h3>
+            <p><strong>Precio:</strong> {{ p[2] }}</p>
+            <p>{{ p[3] }}</p>
+            <p><strong>Tel:</strong> {{ p[4] }}</p>
+        </div>
+    {% else %}
+        <p>Todavía no hay productos.</p>
+    {% endfor %}
 
-            <select name="categoria" required>
-                <option value="">Elegí categoría</option>
-                <option value="Rural">🚜 Rural</option>
-                <option value="Construcción">🧱 Construcción</option>
-                <option value="Electricista">⚡ Electricista</option>
-                <option value="Plomero">🔧 Plomero</option>
-                <option value="Otros">📌 Otros</option>
-            </select>
+    <h2>✅ Trabajos Publicados</h2>
+    {% for o in ofertas %}
+        <div class="item">
+            <h3>{{ o[1] }}</h3>
+            <p>{{ o[2] }}</p>
+            <p><strong>Zona:</strong> {{ o[3] }}</p>
+            <p><strong>Pago:</strong> {{ o[4] }}</p>
+            <p><strong>Tel:</strong> {{ o[5] }}</p>
+        </div>
+    {% else %}
+        <p>Todavía no hay ofertas.</p>
+    {% endfor %}
 
-            <input type="text" name="telefono" placeholder="📞 Teléfono" required>
-            <button type="submit">Publicar trabajo</button>
-        </form>
-    </div>
-
-    <div class="caja">
-        <h2>🛒 Productos publicados</h2>
-
-        {% for producto in productos %}
-            <div class="producto">
-                <strong>{{ producto[1] }}</strong>
-                <p>Precio: {{ producto[2] }}</p>
-                <p>{{ producto[3] }}</p>
-                <p>📞 Teléfono: {{ producto[4] }}</p>
-            </div>
-        {% else %}
-            <p>Todavía no hay productos.</p>
-        {% endfor %}
-    </div>
-
-    <div class="caja">
-        <h2>💼 Trabajos</h2>
-
-        {% for trabajo in trabajos %}
-            <div class="trabajo {{ 'busco' if trabajo[1] == 'Busco Trabajo' else 'ofrezco' }}">
-                <strong>{{ trabajo[1] }}</strong>
-                <p>👤 {{ trabajo[2] }}</p>
-                <p>{{ trabajo[3] }}</p>
-                <p class="categoria">Categoría: {{ trabajo[4] }}</p>
-                <p>📞 Teléfono: {{ trabajo[5] }}</p>
-            </div>
-        {% else %}
-            <p>Todavía no hay publicaciones.</p>
-        {% endfor %}
-    </div>
 </body>
 </html>
