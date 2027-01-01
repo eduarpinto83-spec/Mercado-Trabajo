@@ -67,11 +67,20 @@
             color: #ffcc80;
             margin-bottom: 8px;
         }
+        .admin-link {
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            color: #ff9800;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 
     <h1>🌾 Mercado y Trabajo</h1>
+
+    <a href="/admin" class="admin-link">⚙️ Ir a Administración</a>
 
     {% if mensaje %}
         <div class="mensaje">{{ mensaje }}</div>
