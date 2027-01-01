@@ -58,7 +58,40 @@ def init_db():
     c.close()
     conn.close()
 
+def actualizar_tablas():
+    conn = get_db()
+    c = conn.cursor()
+
+    # AGREGAR ZONA A PRODUCTOS
+    try:
+        c.execute("ALTER TABLE productos ADD COLUMN zona TEXT")
+    except:
+        pass
+
+    # AGREGAR TELEFONO A PRODUCTOS
+    try:
+        c.execute("ALTER TABLE productos ADD COLUMN telefono TEXT")
+    except:
+        pass
+
+    # AGREGAR ESTADO A PRODUCTOS
+    try:
+        c.execute("ALTER TABLE productos ADD COLUMN estado TEXT DEFAULT 'pendiente'")
+    except:
+        pass
+
+    # AGREGAR ESTADO A OFERTAS
+    try:
+        c.execute("ALTER TABLE ofertas_trabajo ADD COLUMN estado TEXT DEFAULT 'pendiente'")
+    except:
+        pass
+
+    conn.commit()
+    c.close()
+    conn.close()
+
 init_db()
+actualizar_tablas()
 
 @app.route('/')
 def inicio():
